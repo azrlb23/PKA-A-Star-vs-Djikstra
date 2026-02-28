@@ -353,8 +353,6 @@ def get_alternative_routes(G, pois, start_id, dest_ids, mode='astar', k=3):
         res['rank'] = i + 1
         results.append(res)
         
-        # LOGIKA PENALTI: Hanya jalan jika kita butuh rute berikutnya (i < k-1)
-        # Dan pastikan 'full_nodes' ada di hasil (dari update solve_tour tadi)
         if i < k - 1 and 'full_nodes' in res:
             path_nodes = res['full_nodes']
             # Loop setiap pasang node dalam rute
